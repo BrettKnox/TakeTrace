@@ -1,0 +1,270 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  color-scheme: dark;
+  --mint: #bcfa89;
+  --muted: #a1b6b4;
+  --edge: #344546;
+  --panel: #172627;
+}
+body {
+  margin: 0 auto;
+  width: min(1080px, 92%);
+  background:
+    radial-gradient(ellipse at top right, #193133, transparent 55%), #0c1719;
+  color: #f2f6ef;
+  font:
+    16px/1.45 "Segoe UI",
+    system-ui,
+    sans-serif;
+  min-height: 100vh;
+}
+header,
+header b,
+.intro,
+.top,
+footer,
+.legend,
+#ticks,
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+header {
+  border-bottom: 1px solid var(--edge);
+  padding: 20px 0;
+}
+header b {
+  font-size: 25px;
+  letter-spacing: -1px;
+}
+svg,
+h1 span,
+small,
+header span {
+  color: var(--mint);
+}
+header span,
+.legend,
+footer,
+#status,
+#ticks {
+  font-size: 14px;
+}
+.intro {
+  margin: 30px 0 24px;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(32px, 4vw, 49px);
+  line-height: 1.16;
+  letter-spacing: -0.045em;
+}
+p,
+footer,
+.legend,
+#ticks,
+summary {
+  color: var(--muted);
+}
+p {
+  margin-top: 10px;
+}
+button,
+summary {
+  cursor: pointer;
+}
+button {
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 15px;
+  min-height: 46px;
+  border: 1px solid #516160;
+  background: #203032;
+  color: inherit;
+  padding: 10px 18px;
+  border-radius: 12px;
+  white-space: nowrap;
+}
+button:hover,
+button:focus-visible,
+button[aria-pressed="true"] {
+  border-color: var(--mint);
+  color: var(--mint);
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+.inputs,
+#picks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.inputs > div,
+.panel,
+#picks button {
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: 18px;
+  padding: 20px 24px;
+}
+.inputs > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 10px;
+}
+.inputs button {
+  grid-area: 1/2/3;
+}
+small,
+#ticks,
+#time,
+#picks {
+  font-family: Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+small {
+  font-size: 13px;
+  letter-spacing: 1.2px;
+}
+h2 {
+  font-size: 19px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#status {
+  margin: 14px 0;
+}
+#time {
+  font-size: clamp(21px, 3vw, 32px);
+  letter-spacing: -1px;
+}
+#playR {
+  background: var(--mint);
+  color: #12231b;
+}
+canvas {
+  width: 100%;
+  display: block;
+}
+#wave {
+  margin: 14px 0 6px;
+  height: 145px;
+}
+#trace {
+  height: 52px;
+}
+label {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 14px;
+}
+#seek {
+  min-width: 0;
+  flex: 1;
+  accent-color: var(--mint);
+  height: 44px;
+  cursor: pointer;
+}
+#score {
+  font:
+    16px Consolas,
+    monospace;
+  color: var(--mint);
+}
+.bands {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  align-items: center;
+  margin: 8px 0;
+  color: #cee0d7;
+  font-size: 14px;
+}
+.bands canvas {
+  height: 47px;
+  background: #0c1719;
+  border-radius: 5px;
+}
+.legend {
+  margin: 20px 0 8px;
+}
+.legend small {
+  color: #ffb585;
+}
+#picks {
+  grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+  margin-top: 14px;
+}
+#picks button {
+  display: flex;
+  justify-content: space-between;
+  font:
+    18px Consolas,
+    monospace;
+}
+#picks [aria-pressed="true"] {
+  border-color: var(--mint);
+  background: #233a30;
+}
+footer {
+  padding: 16px 0;
+}
+details {
+  border-top: 1px solid var(--edge);
+  padding: 16px 0 40px;
+}
+summary {
+  padding: 12px 0;
+}
+@media (max-width: 800px) {
+  .inputs {
+    grid-template-columns: 1fr;
+  }
+  .inputs > div,
+  .panel,
+  #picks button {
+    padding: 14px;
+  }
+  .intro,
+  .top,
+  footer {
+    align-items: start;
+    flex-direction: column;
+  }
+  header span {
+    font-size: 12px;
+  }
+  button {
+    padding: 10px;
+  }
+  .legend span {
+    display: none;
+  }
+  #wave {
+    height: 105px;
+  }
+  .inputs h2 {
+    font-size: 16px;
+  }
+  header b {
+    gap: 5px;
+    font-size: 21px;
+  }
+  #picks {
+    gap: 8px;
+  }
+  #ticks {
+    font-size: 11px;
+  }
+}

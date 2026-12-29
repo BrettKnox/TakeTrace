@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; connect-src 'none'; style-src 'self' 'unsafe-inline'"
+  />
+  <title>TakeTrace | Clip locator</title>
+  <link rel="stylesheet" href="style.css" />
+  <header>
+    <b
+      ><svg viewBox="0 0 40 36" width="40" aria-hidden="true">
+        <path
+          d="M3 15v6m8-14v22m8-26v30m8-22v14m8-11v8"
+          stroke="currentColor"
+          stroke-width="5"
+          stroke-linecap="round"
+        />
+      </svg>
+      TakeTrace</b
+    ><span>● &nbsp; Local processing</span>
+  </header>
+  <main>
+    <section class="intro">
+      <div>
+        <h1>Find a clip in a recording<span>.</span></h1>
+        <p>
+          Compare a short reference against a longer take. Listen to the closest
+          passages.
+        </p>
+      </div>
+      <button id="reset">↺ &nbsp; Load demo</button>
+    </section>
+    <section class="inputs">
+      <div>
+        <small>01 &nbsp; / &nbsp; REFERENCE</small>
+        <h2 id="q"></h2>
+        <button id="pickQ">Choose clip</button>
+      </div>
+      <div>
+        <small>02 &nbsp; / &nbsp; RECORDING</small>
+        <h2 id="r"></h2>
+        <button id="pickR">Choose recording</button>
+      </div>
+    </section>
+    <input type="file" accept="audio/*" hidden id="file" />
+    <p role="status" id="status"></p>
+    <section class="panel">
+      <div class="top">
+        <div>
+          <small id="rank">CLOSEST PASSAGE</small>
+          <h2 id="time"></h2>
+        </div>
+        <div class="actions">
+          <button id="playQ">▶ &nbsp; Clip</button
+          ><button id="playR">▶ &nbsp; Passage</button>
+        </div>
+      </div>
+      <canvas
+        height="200"
+        id="wave"
+        aria-label="Recording waveform with selected passage highlighted"
+      ></canvas>
+      <div id="ticks"></div>
+      <div class="legend">
+        <small>SIMILARITY BY START TIME</small><span>Higher is closer</span>
+      </div>
+      <canvas
+        height="66"
+        id="trace"
+        aria-label="Scores at each possible start time"
+      ></canvas>
+      <label
+        >Inspect start<input type="range" id="seek" min="0" step="1" /><output
+          for="seek"
+          id="score"
+        ></output
+      ></label>
+      <div class="legend">
+        <small>FRAME COMPARISON</small
+        ><span>Low frequencies at the bottom</span>
+      </div>
+      <div class="bands">
+        Clip
+        <canvas
+          id="ref"
+          aria-label="Energy by frequency scale in the reference"
+        ></canvas>
+      </div>
+      <div class="bands">
+        Passage
+        <canvas
+          id="hit"
+          aria-label="Energy by frequency scale in the chosen passage"
+        ></canvas>
+      </div>
+    </section>
+    <div id="picks" aria-label="Ranked passages"></div>
+    <footer>
+      <span
+        >Scores measure similarity, not probability. Unrelated audio still has a
+        closest match.</span
+      >
+      <button id="copy">Copy time range</button>
+    </footer>
+    <details>
+      <summary>How it works and file limits</summary>
+      <p>
+        The two strips show relative energy at each frequency scale. Brighter
+        blocks indicate more energy. Look for vertical edges that line up. In
+        the demo, move the slider from 5 seconds to 30 seconds. The second
+        passage swaps the halves of the clip.
+      </p>
+      <p>
+        Use a 1 to 15 second clip and a recording up to 10 minutes. Choose files
+        your browser can decode, up to 40 MB each. Only the first channel is
+        analyzed. No uploads. The demo uses synthetic noise, so start at low
+        volume.
+      </p>
+      <p>
+        Every tenth of a second, TakeTrace compares energy across eight
+        frequency scales. It favors changes in the same order. Silence, constant
+        textures, speed changes and repeated material can confuse it. Confirm by
+        ear before making a cut.
+      </p>
+    </details>
+  </main>
+  <script src="match.js"></script>
+  <script src="app.js"></script>
+</html>
